@@ -1,0 +1,52 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model CircuitType {
+  id             Int      @id @default(autoincrement())
+  nom            String
+  section        String
+  longueurMax    Int
+  disjoncteur    Int
+  typeCourbe     String
+  differentiel   String
+  remarque       String?
+}
+
+model NormeRGIE {
+  id          Int    @id @default(autoincrement())
+  article     String
+  description String
+}
+
+model Appareil {
+  id         Int     @id @default(autoincrement())
+  nom        String
+  categorie  String
+  pannes     Panne[]
+}
+
+model Symptom {
+  id          Int     @id @default(autoincrement())
+  description String
+  pannes      Panne[]
+}
+
+model Panne {
+  id              Int      @id @default(autoincrement())
+  appareil        Appareil @relation(fields: [appareilId], references: [id])
+  appareilId      Int
+  symptom         Symptom  @relation(fields: [symptomId], references: [id])
+  symptomId       Int
+  cause           String
+  verifications   String
+  piecesPossibles String   // Stocké comme chaîne avec séparateur ","
+}
